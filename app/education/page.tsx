@@ -12,7 +12,7 @@ export default async function EducationPage() {
   return (
     <>
       <Navigation profile={profile} />
-      <main className="pt-14 min-h-screen bg-white">
+      <main className="pt-14 min-h-screen" style={{ background: 'var(--bg)' }}>
         <Education educations={educations} />
       </main>
       <Footer profile={profile} />

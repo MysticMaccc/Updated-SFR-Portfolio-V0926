@@ -12,7 +12,7 @@ export default async function AboutPage() {
   return (
     <>
       <Navigation profile={profile} />
-      <main className="pt-14 min-h-screen bg-white">
+      <main className="pt-14 min-h-screen" style={{ background: 'var(--bg)' }}>
         <About profile={profile} experiences={experiences} />
       </main>
       <Footer profile={profile} />

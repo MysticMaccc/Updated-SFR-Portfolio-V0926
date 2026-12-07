@@ -9,7 +9,7 @@ export default async function ContactPage() {
   return (
     <>
       <Navigation profile={profile} />
-      <main className="pt-14 min-h-screen bg-[#FAFAFA]">
+      <main className="pt-14 min-h-screen" style={{ background: 'var(--bg)' }}>
         <Contact profile={profile} />
       </main>
       <Footer profile={profile} />
