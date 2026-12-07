@@ -13,7 +13,7 @@ export default async function ProjectsPage() {
   return (
     <>
       <Navigation profile={profile} />
-      <main className="pt-14 min-h-screen bg-[#FAFAFA]">
+      <main className="pt-14 min-h-screen" style={{ background: 'var(--bg)' }}>
         <Projects projects={projects} projectImages={projectImages} />
       </main>
       <Footer profile={profile} />

@@ -1,40 +1,44 @@
 'use client';
 
-import { useMemo } from 'react';
-
-const COLORS = ['#4ADE80', '#FACC15', '#F472B6', '#00DDB3', '#E8703A', '#60A5FA'];
-
 export default function ParticleField() {
-  const particles = useMemo(() =>
-    Array.from({ length: 55 }, (_, i) => ({
-      id: i,
-      x: (i * 137.508) % 100,
-      y: (i * 97.643 + 13.1) % 100,
-      color: COLORS[i % COLORS.length],
-      size: i % 5 === 0 ? 2 : 1.5,
-      opacity: 0.35 + (i % 3) * 0.1,
-    })), []);
-
   return (
     <div
-      className="fixed inset-0 pointer-events-none overflow-hidden"
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none select-none overflow-hidden"
       style={{ zIndex: 0 }}
-      aria-hidden
     >
-      {particles.map(p => (
-        <div
-          key={p.id}
-          className="absolute rounded-full"
-          style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.size,
-            height: p.size,
-            background: p.color,
-            opacity: p.opacity,
-          }}
-        />
-      ))}
+      {/* Aurora orb — indigo, top-left */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '-10%',
+          left: '-5%',
+          width: '55vw',
+          height: '55vw',
+          maxWidth: 700,
+          maxHeight: 700,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(129,140,248,0.18) 0%, rgba(99,102,241,0.06) 50%, transparent 70%)',
+          filter: 'blur(52px)',
+          animation: 'aurora-1 14s ease-in-out infinite',
+        }}
+      />
+      {/* Aurora orb — emerald, bottom-right */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '5%',
+          right: '-8%',
+          width: '45vw',
+          height: '45vw',
+          maxWidth: 600,
+          maxHeight: 600,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(52,211,153,0.1) 0%, rgba(16,185,129,0.03) 50%, transparent 70%)',
+          filter: 'blur(60px)',
+          animation: 'aurora-2 20s ease-in-out infinite',
+        }}
+      />
     </div>
   );
 }
